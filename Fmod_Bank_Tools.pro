@@ -4,20 +4,21 @@ greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
 CONFIG += c++17
 
-QMAKE_TARGET_COPYRIGHT = "\\251 Wouldy Mods 2026"
-VERSION = 2.2.4.32
-
-# Pass the version as a string macro to C++
-DEFINES += APP_VERSION=\\\"$$VERSION\\\"
+QMAKE_TARGET_COPYRIGHT = "\251 Wouldy Mods 2026"
+VERSION = 2.2.3.24
+DEFINES += APP_VERSION=\\\"2.2.3.24\\\"
 
 INCLUDEPATH += $$PWD/include
-LIBS += -L$$PWD/lib/
-LIBS += -lfmod64
-LIBS += -lfsbank64
 
-# You can make your code fail to compile if it uses deprecated APIs.
-# In order to do so, uncomment the following line.
-#DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
+unix {
+    LIBS += -L$$PWD/lib/linux -lfmod -lfsbank
+    QMAKE_LFLAGS += -Wl,-rpath,\'\$$ORIGIN/lib\'
+}
+
+win32 {
+    LIBS += -L$$PWD/lib/win -lfmod_vc -lfsbank_vc
+    RC_ICONS = resource/fmod_bank_tools.ico
+}
 
 SOURCES += \
     about.cpp \
@@ -45,29 +46,9 @@ FORMS += \
     mainwindow.ui \
     settings.ui
 
-CONFIG += lrelease
-
-# Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 RESOURCES += \
     rc.qrc
-
-RC_ICONS = resource\fmod_bank_tools.ico
-
-DISTFILES += \
-    FMOD_LICENSE.TXT \
-    readme/encryption_types.webp \
-    readme/findmem.webp \
-    readme/findmenu.webp \
-    readme/foundpass.webp \
-    readme/incomplete_passwd.webp \
-    readme/memview.webp \
-    readme/open_process_menu.webp \
-    readme/opencmd.webp \
-    readme/probably_encryption.webp \
-    readme/select_process.webp \
-    readme/title.webp \
-    readme/typecommand.webp

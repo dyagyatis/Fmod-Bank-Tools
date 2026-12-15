@@ -1,0 +1,53 @@
+name: Build Windows and Linux
+
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.5.3'
+      - name: Build
+        run: |
+          qmake Fmod_Bank_Tools.pro
+          make -j$(nproc)
+      - name: Package
+        run: |
+          mkdir -p release_linux/lib
+          cp Fmod_Bank_Tools release_linux/
+          cp -P lib/linux/*.so* release_linux/lib/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fmod-Bank-Tools-Linux
+          path: release_linux/
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.5.3'
+          arch: 'win64_mingw'
+      - name: Build
+        run: |
+          qmake Fmod_Bank_Tools.pro
+          mingw32-make -j4
+      - name: Package
+        run: |
+          mkdir release_win
+          copy release\Fmod_Bank_Tools.exe release_win\
+          copy lib\win\*.dll release_win\
+          windeployqt release_win\Fmod_Bank_Tools.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fmod-Bank-Tools-Windows
+          path: release_win/

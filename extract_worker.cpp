@@ -79,7 +79,7 @@ void ExtractWorker::extract_fsb()
             sound = nullptr;
 
             // Initialize a temporary FMOD system context for this FSB file
-            result = FMOD_System_Create(&system);
+            result = FMOD_System_Create(&system, FMOD_VERSION);
             if (result != FMOD_OK)
             {
                 emit updateConsole(FMOD_ErrorString(result));
