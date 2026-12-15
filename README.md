@@ -1,105 +1,69 @@
-# Fmod Bank Tools
+# Fmod Bank Tools (Windows & Linux)
 
-![Download Count](https://img.shields.io/github/downloads/Wouldubeinta/Fmod-Bank-Tools/total.svg)
+**Language:** [English](#english) | [Русский](#русский)
 
-![Title Image](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/title.webp)
+---
 
-**How To Use:**  
-  
+## English
 
--   First place bank files into the bank folder you want to extract (**Don't include Master.bank or** **Master.strings.bank, they don't have audio in them**). Once extracted, you will find the wav files in the wav folder with another folder with the same name as the bank file with the .txt wav list.  
-    
+A cross-platform tool for extracting and rebuilding FMOD Studio `.bank` audio archives, built with **Qt 6** and **FMOD Engine 2.02.36** for **Windows** and **Linux**.
 
-  
+### Download (Releases)
+Pre-built archives are available on the **[Releases](https://github.com/dyagyatis/Fmod-Bank-Tools/releases)** page:
+* **Windows (x64):** [Fmod-Bank-Tools-Windows-x64.zip](https://github.com/dyagyatis/Fmod-Bank-Tools/releases/latest/download/Fmod-Bank-Tools-Windows-x64.zip)
+* **Linux (x64):** [Fmod-Bank-Tools-Linux-x64.tar.gz](https://github.com/dyagyatis/Fmod-Bank-Tools/releases/latest/download/Fmod-Bank-Tools-Linux-x64.tar.gz)
 
--   To rebuild the bank files, you will need to replace the wav files with your own that has the same file type, bitrate etc. THE DURATION MUST BE SAME OR LESS THAN ORIGINAL AUDIO. If you want, you can edit the .txt file to your new wav file names. After that click Rebuild and you will find the new rebuilt .bank files in the build folder.  
-    
-
-  
-
--   For encrypted bank files, you will need to create a .txt file with the password in it and name it the same as the bank file and place it in the bank folder with the bank file. Example: Weapon.bank, Weapon.txt or password.txt to be used for all banks.  
-    
-
-  
-## How To Find Password If The Bank Is Encrypted:
-  
-
--   First download [https://aluigi.altervista.org/papers/fsbext.zip](https://aluigi.altervista.org/papers/fsbext.zip) and extract it to a folder, we will use this later.﻿  
-    
-
-  
-
--   Now copy the encrypted bank file into `Fmod_Bank_Tools\bank` and click Extract. It will say that the bank file is encrypted and it needs a password, ignore that for now. Go to the `Fmod_Bank_Tools\fsb` folder and copy that encrypted fsb file to the fsbext folder that you just downloaded.
-
-- Open a command prompt window inside of the fsbext folder. This can be done by clicking the blank space after the file path, typing "`cmd.exe`," and pressing enter.
-
-![opencmd](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/opencmd.webp)
-  
-- Once you are in the command prompt, type "`fsbext <YourFSB>.fsb`"
-  
-![typecommand](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/typecommand.webp)
-  
-- Press enter. This should result in the following:
-
-![probably_encryption](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/probably_encryption.webp)
-
-Type ? and hit Enter and you should get this -
-
-![encryption_types](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/encryption_types.webp)
-
-* The password will likely be about 32 characters long. In this case, type 2 has the full password.
-
-* If two files use the same encryption password, bits of the password will match between FSB files, while the surrounding does not.
-
-* Most of the time, the first few characters in type 2 will be the start of your password, while the password itself appears a bit later.
-
-* If your password is NOT fully seen here, Proceed to "Extracting the remaining password with Cheat Engine."
-
-* If you have the entire password, proceed to "Adding password file."
-
-* If you get the error "The version number of this file format is not supported or if the program crashes." 
-  * It is likely that you have part of the password, but it is incompletely or slightly incorrect.
-  * Proceed to "Extracting the remaining password with Cheat Engine"
-  
-* Example of incomplete password (filtered to characters in the column):
-
-![incomplete_passwd](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/incomplete_passwd.webp)
-
-## Extracting the remaining password with Cheat Engine
-
-**Cheat engine download:**
-* Download the correct Cheat Engine for your system from [the cheat engine website](https://www.cheatengine.org/downloads.php)
-
-* **IMPORTANT**: When installing Cheat Engine, make SURE you press decline on the other software it offers you.
-
-* Install the program you've downloaded.
-
-* Open the game that the bank files originate from.
-
-* With the game still open, open Cheat Engine and select the process.
-![open_process_menu](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/open_process_menu.webp)
-![select_process](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/select_process.webp)
-
-* Open the `Memory View` window.
-![memview](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/memview.webp)
-
-
-* Search for the piece of the password you have in memory.
-![findmem](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/findmem.webp)
-![findmenu](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/findmenu.webp)
-
-* With any luck, the full password should be shown in the bottom right pane.
-![foundpass](https://github.com/Wouldubeinta/Fmod-Bank-Tools/blob/master/readme/foundpass.webp)
-
-
-## Adding password file
-
-* Type the password into a file with the same name as your .BANK file, with a .txt extension instead or password.txt for all the encrypted banks to use.
-
-Example:
-
+### Running on Linux
+Extract the archive and launch the binary (keep the `lib/` folder next to the executable):
+```bash
+tar -xzf Fmod-Bank-Tools-Linux-x64.tar.gz
+chmod +x Fmod_Bank_Tools
+./Fmod_Bank_Tools
 ```
-Weapons.bank <-- Original bank file, to name your password file after.
-Weapons.txt <-- Contains the password and nothing else.
-password.txt <-- Contains the password and nothing else for all the encypted banks to use.
+
+### How to Use
+1. **Extract:** Put target `.bank` files into the `bank` folder (skip `Master.bank` and `Master.strings.bank`), then click **Extract**. Extracted `.wav` files and track lists appear in `wav/<BankName>/`.
+2. **Rebuild:** Replace `.wav` files in `wav/<BankName>/` with audio matching the exact format, sample rate, bitrate, and channels (**duration must be equal or shorter**). Click **Rebuild** to generate the new `.bank` inside `build`.
+3. **Encrypted Banks:** Place a `.txt` file with only the key inside `bank` (`<BankName>.txt` for one archive or `password.txt` for all).
+
+### Build from Source
+Requires **Qt 6** (`qmake6`) and a C++17 compiler:
+```bash
+git clone https://github.com/dyagyatis/Fmod-Bank-Tools.git
+cd Fmod-Bank-Tools
+qmake6 Fmod_Bank_Tools.pro
+make -j$(nproc)
+```
+
+---
+
+## Русский
+
+Кроссплатформенная утилита для распаковки и обратной сборки звуковых архивов `.bank` (FMOD Studio), собранная на **Qt 6** и **FMOD Engine 2.02.36** для **Windows** и **Linux**.
+
+### Скачать (Releases)
+Готовые архивы доступны на странице **[Releases](https://github.com/dyagyatis/Fmod-Bank-Tools/releases)**:
+* **Windows (x64):** [Fmod-Bank-Tools-Windows-x64.zip](https://github.com/dyagyatis/Fmod-Bank-Tools/releases/latest/download/Fmod-Bank-Tools-Windows-x64.zip)
+* **Linux (x64):** [Fmod-Bank-Tools-Linux-x64.tar.gz](https://github.com/dyagyatis/Fmod-Bank-Tools/releases/latest/download/Fmod-Bank-Tools-Linux-x64.tar.gz)
+
+### Запуск на Linux
+Распакуйте архив и запустите программу (папка `lib/` должна лежать рядом с бинарником):
+```bash
+tar -xzf Fmod-Bank-Tools-Linux-x64.tar.gz
+chmod +x Fmod_Bank_Tools
+./Fmod_Bank_Tools
+```
+
+### Как пользоваться
+1. **Распаковка (Extract):** Положите нужные `.bank`-файлы в папку `bank` (без `Master.bank` и `Master.strings.bank`) и нажмите **Extract**. Файлы `.wav` и список треков появятся в `wav/<Имя_банка>/`.
+2. **Обратная сборка (Rebuild):** Замените `.wav` в `wav/<Имя_банка>/` на свои файлы с теми же параметрами звука (**длительность должна быть равна или меньше** оригинала). Нажмите **Rebuild** — готовый архив появится в папке `build`.
+3. **Шифрование:** Создайте в папке `bank` текстовый файл с ключом (`<Имя_банка>.txt` для конкретного файла или `password.txt` для всех сразу).
+
+### Сборка из исходников
+Потребуются **Qt 6** (`qmake6`) и компилятор C++17:
+```bash
+git clone https://github.com/dyagyatis/Fmod-Bank-Tools.git
+cd Fmod-Bank-Tools
+qmake6 Fmod_Bank_Tools.pro
+make -j$(nproc)
 ```
