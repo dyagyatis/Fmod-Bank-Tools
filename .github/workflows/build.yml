@@ -1,9 +1,13 @@
-name: Build Windows and Linux
+name: Build and Release Windows & Linux
 
 on:
   push:
     branches: [ master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-linux:
@@ -23,10 +27,11 @@ jobs:
           mkdir -p release_linux/lib
           cp Fmod_Bank_Tools release_linux/
           cp -P lib/linux/*.so* release_linux/lib/
+          tar -czvf Fmod-Bank-Tools-Linux-x64.tar.gz -C release_linux .
       - uses: actions/upload-artifact@v4
         with:
           name: Fmod-Bank-Tools-Linux
-          path: release_linux/
+          path: Fmod-Bank-Tools-Linux-x64.tar.gz
 
   build-windows:
     runs-on: windows-latest
@@ -47,7 +52,25 @@ jobs:
           copy release\Fmod_Bank_Tools.exe release_win\
           copy lib\win\*.dll release_win\
           windeployqt release_win\Fmod_Bank_Tools.exe
+          7z a Fmod-Bank-Tools-Windows-x64.zip .\release_win\*
       - uses: actions/upload-artifact@v4
         with:
           name: Fmod-Bank-Tools-Windows
-          path: release_win/
+          path: Fmod-Bank-Tools-Windows-x64.zip
+
+  publish-release:
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v2.2.3.24-latest' }}
+          name: Fmod Bank Tools ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v2.2.3.24 (Latest)' }}
+          generate_release_notes: true
+          files: |
+            artifacts/Fmod-Bank-Tools-Linux/Fmod-Bank-Tools-Linux-x64.tar.gz
+            artifacts/Fmod-Bank-Tools-Windows/Fmod-Bank-Tools-Windows-x64.zip
