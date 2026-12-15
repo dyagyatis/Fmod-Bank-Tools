@@ -3,6 +3,10 @@ name: Build and Release Windows & Linux
 on:
   push:
     branches: [ master ]
+    paths-ignore:
+      - 'README.md'
+      - 'readme/**'
+      - 'LICENSE'
     tags: [ 'v*' ]
   workflow_dispatch:
 
